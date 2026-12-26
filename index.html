@@ -3,12 +3,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>To My Cat ♡</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
-
 * {
   box-sizing: border-box;
 }
@@ -16,195 +14,170 @@
 body {
   margin: 0;
   min-height: 100vh;
+  background: #f3e4cb;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 25px;
-  background: radial-gradient(ellipse, #fff9e9, #eadbbd);
-  color: #642c35;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  align-items: flex-start;
 }
 
-.card {
+.page {
+  width: min(100%, 520px);
+  position: relative;
+  aspect-ratio: 865 / 1536;
+  overflow: hidden;
+}
+
+.design {
+  display: block;
   width: 100%;
-  max-width: 420px;
-  padding: 35px 25px;
-  text-align: center;
-  background: #fff9ed;
-  border: 1px solid #b89a62;
-  outline: 4px double #b89a62;
-  outline-offset: 5px;
-  box-shadow: 0 12px 35px #60402b22;
+  height: 100%;
+  object-fit: fill;
 }
 
-.small {
-  color: #a58a58;
-  letter-spacing: 3px;
-  font-size: 12px;
-}
-
-.cat {
-  margin: 22px auto;
-}
-
-.cat img {
-  width: 190px;
-  max-width: 100%;
-  height: auto;
-  border-radius: 12px;
-  object-fit: contain;
-}
-
-h1 {
-  font-size: 42px;
-  font-weight: 500;
-  margin: 10px 0;
-}
-
-.subtitle {
-  font-size: 19px;
-  color: #9b7950;
-  margin-bottom: 25px;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #b89a62;
-  background: #fffaf0;
-  color: #642c35;
-  font-family: inherit;
-  font-size: 18px;
-  text-align: center;
+.password {
+  position: absolute;
+  left: 9%;
+  top: 48.7%;
+  width: 82%;
+  height: 7.7%;
+  border: 3px solid #64121b;
+  border-radius: 100px;
+  background: #fff0dc;
+  color: #64121b;
+  padding: 0 5% 0 20%;
+  font-family: Georgia, serif;
+  font-size: clamp(16px, 5vw, 27px);
+  text-align: left;
   outline: none;
 }
 
-button {
-  width: 100%;
-  margin-top: 14px;
-  padding: 13px;
-  background: #71323d;
-  color: #fff8e8;
-  border: 1px solid #b89a62;
-  font-family: inherit;
-  font-size: 20px;
+.password::placeholder {
+  color: #a77d60;
+  opacity: 1;
+}
+
+.open {
+  position: absolute;
+  left: 21.5%;
+  top: 58.3%;
+  width: 57%;
+  height: 8.3%;
+  border: 3px solid #d4a64c;
+  border-radius: 100px;
+  background: #680d19;
+  color: #f8e8ce;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(25px, 7vw, 39px);
   cursor: pointer;
 }
 
-#message {
-  min-height: 25px;
-  margin-top: 15px;
-  font-size: 17px;
+.open:active {
+  transform: scale(.97);
 }
 
-#gift {
-  display: none;
-  margin-top: 25px;
-}
-
-#gift h2 {
-  font-size: 32px;
-  font-weight: 500;
-}
-
-.decoration {
-  font-size: 27px;
-  margin: 15px 0;
-}
-
-.footer {
-  margin-top: 28px;
-  color: #a58a58;
+.message {
+  position: absolute;
+  top: 67%;
+  width: 100%;
+  text-align: center;
+  color: #64121b;
+  font-family: Georgia, serif;
   font-size: 15px;
 }
+
+.gift {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 45px 25px;
+  text-align: center;
+  background: #f5e8d2;
+  color: #64121b;
+  font-family: Georgia, serif;
+}
+
+.gift h1 {
+  font-size: 38px;
+}
+
+.gift p {
+  font-size: 21px;
+  line-height: 1.8;
+}
+
 </style>
 </head>
 
 <body>
 
-<main class="card">
+<div class="page" id="loginPage">
 
-  <div class="small">A LITTLE CHRISTMAS MAGIC</div>
+  <img
+    class="design"
+    src="file_0000000021249246be63a42fbb180146.png"
+    alt="To My Cat New Year design"
+  >
 
-  <div class="cat">
-    <img src="file_0000000021249246be63a42fbb180146.png" alt="Our picture">
-  </div>
+  <input
+    class="password"
+    id="password"
+    type="password"
+    placeholder="Password..."
+    autocomplete="off"
+  >
 
-  <h1>just for mamy</h1>
+  <button class="open" onclick="openGift()">
+    Open
+  </button>
 
-  <div class="subtitle">
-    A little gift made with love ♡
-  </div>
+  <div class="message" id="message"></div>
 
-  <div id="login">
+</div>
 
-    <div class="small">ENTER YOUR SECRET PASSWORD</div>
+<div class="gift" id="giftPage">
 
-    <input
-      id="password"
-      type="password"
-      placeholder="Your password..."
-      autocomplete="off"
-    >
+  <h1>Happy New Year ♡</h1>
 
-    <button onclick="openGift()">Open ♡</button>
+  <p>
+    Welcome, my cat.
+    <br>
+    This little world was made just for you.
+    <br><br>
+    There's something special waiting for you...
+  </p>
 
-    <div id="message"></div>
+  <div style="font-size:55px">♡ 🎁 ♡</div>
 
-  </div>
-
-  <div id="gift">
-
-    <div class="decoration">🎄 ✨ 🎁</div>
-
-    <h2>Welcome, my cat ♡</h2>
-
-    <p style="font-size:21px">
-      This little corner of the world was made just for you.
-    </p>
-
-    <div class="decoration">♡ ✨ ♡</div>
-
-    <p>Our little story starts here...</p>
-
-  </div>
-
-  <div class="footer">
-    Made with love · To My Cat ♡
-  </div>
-
-</main>
+</div>
 
 <script>
 
-const openingDate = new Date("2027-01-01T00:00:00+02:00");
+const VISITOR_PASSWORD = "meow";
+
+const OPEN_DATE = new Date("2027-01-01T00:00:00+02:00");
 
 function openGift() {
 
-  const now = new Date();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
 
-  if (now < openingDate) {
-    document.getElementById("message").textContent =
-      "A little more patience... ♡";
+  if (new Date() < OPEN_DATE) {
+    message.textContent = "A little more patience ♡";
     return;
   }
 
-  const password = document.getElementById("password").value;
-
-  if (password === "meow") {
-
-    document.getElementById("login").style.display = "none";
-    document.getElementById("gift").style.display = "block";
-
-  } else {
-
-    document.getElementById("message").textContent =
-      "Oops! Try again, my cat ♡";
-
+  if (password !== VISITOR_PASSWORD) {
+    message.textContent = "Wrong password, try again ♡";
+    return;
   }
+
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("giftPage").style.display = "block";
+
 }
 
-document.getElementById("password").addEventListener("keydown", e => {
+document.getElementById("password").addEventListener("keydown", function(e) {
   if (e.key === "Enter") openGift();
 });
 
