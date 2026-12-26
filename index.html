@@ -7,9 +7,7 @@
 <title>To My Cat ♡</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -47,13 +45,11 @@ body {
   padding: 0 5% 0 20%;
   font-family: Georgia, serif;
   font-size: clamp(16px, 5vw, 27px);
-  text-align: left;
   outline: none;
 }
 
 .password::placeholder {
   color: #a77d60;
-  opacity: 1;
 }
 
 .open {
@@ -97,15 +93,12 @@ body {
   font-family: Georgia, serif;
 }
 
-.gift h1 {
-  font-size: 38px;
-}
+.gift h1 { font-size: 38px; }
 
 .gift p {
   font-size: 21px;
   line-height: 1.8;
 }
-
 </style>
 </head>
 
@@ -127,19 +120,17 @@ body {
     autocomplete="off"
   >
 
-  <button class="open" onclick="openGift()">
+  <button class="open" id="openButton" onclick="openGift()">
     Open
   </button>
 
   <div class="message" id="message"></div>
-
 </div>
 
 <div class="gift" id="giftPage">
+  <h1 id="welcomeTitle">Happy New Year ♡</h1>
 
-  <h1>Happy New Year ♡</h1>
-
-  <p>
+  <p id="welcomeMessage">
     Welcome, my cat.
     <br>
     This little world was made just for you.
@@ -148,22 +139,114 @@ body {
   </p>
 
   <div style="font-size:55px">♡ 🎁 ♡</div>
-
 </div>
 
 <script>
 
+// Supabase connection
+const SUPABASE_URL =
+"https://jvgdztthddmzkouzwrnh.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_KsbHd7sfopCpN8K2W4HhWQ_RzzSwr-a";
+
+// Visitor password
 const VISITOR_PASSWORD = "meow";
 
-const OPEN_DATE = new Date("2027-01-01T00:00:00+02:00");
+// Default settings
+let OPEN_DATE = "2027-01-01";
+let CLOSE_DATE = "2027-01-05";
 
-function openGift() {
+let siteData = {
+  welcome: {
+    title: "Happy New Year ♡",
+    message: "Welcome, my cat.<br>This little world was made just for you.<br><br>There's something special waiting for you..."
+  }
+};
 
-  const password = document.getElementById("password").value;
+// Get content from Supabase
+async function loadSiteContent() {
   const message = document.getElementById("message");
 
-  if (new Date() < OPEN_DATE) {
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/site_content?select=content_key,content_value`,
+      {
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Database connection failed");
+    }
+
+    const rows = await response.json();
+
+    rows.forEach(row => {
+      siteData[row.content_key] = row.content_value;
+    });
+
+    // Load welcome content
+    if (siteData.welcome) {
+      document.getElementById("welcomeTitle").textContent =
+        siteData.welcome.title || "Happy New Year ♡";
+
+      document.getElementById("welcomeMessage").textContent =
+        siteData.welcome.message ||
+        "Welcome, my cat. This little world was made just for you.";
+    }
+
+    // Load dates
+    if (siteData.settings) {
+      OPEN_DATE = siteData.settings.opening_date || OPEN_DATE;
+      CLOSE_DATE = siteData.settings.closing_date || CLOSE_DATE;
+    }
+
+    message.textContent = "";
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = "Using default settings ♡";
+  }
+}
+
+// Check opening and closing dates
+function checkDates() {
+  const today = new Date().toLocaleDateString("en-CA", {
+    timeZone: "Africa/Cairo"
+  });
+
+  if (today < OPEN_DATE) {
+    return "early";
+  }
+
+  if (today > CLOSE_DATE) {
+    return "closed";
+  }
+
+  return "open";
+}
+
+// Open gift
+function openGift() {
+  const password =
+    document.getElementById("password").value;
+
+  const message =
+    document.getElementById("message");
+
+  const dateStatus = checkDates();
+
+  if (dateStatus === "early") {
     message.textContent = "A little more patience ♡";
+    return;
+  }
+
+  if (dateStatus === "closed") {
+    message.textContent = "This little world is closed ♡";
     return;
   }
 
@@ -174,12 +257,16 @@ function openGift() {
 
   document.getElementById("loginPage").style.display = "none";
   document.getElementById("giftPage").style.display = "block";
-
 }
 
-document.getElementById("password").addEventListener("keydown", function(e) {
+// Enter key
+document.getElementById("password")
+.addEventListener("keydown", function(e) {
   if (e.key === "Enter") openGift();
 });
+
+// Load database
+loadSiteContent();
 
 </script>
 
