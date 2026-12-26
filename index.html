@@ -5,95 +5,210 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>To My Cat ♡</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;min-height:100vh;
-background:#f5eddf;
-color:#57202c;
-font-family:Georgia,serif;
-display:flex;align-items:center;justify-content:center;
-padding:20px;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
 }
-.card{
-width:100%;max-width:420px;
-background:#fffaf1;
-border:1px solid #d8bd91;
-padding:35px 25px;
-text-align:center;
-border-radius:8px;
-box-shadow:0 10px 35px #58302718;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: radial-gradient(ellipse, #fff9e9, #eadbbd);
+  color: #642c35;
+  font-family: 'Cormorant Garamond', Georgia, serif;
 }
-.cat{font-size:65px;margin:5px}
-h1{font-size:34px;margin:12px 0;color:#722b3b}
-p{color:#856b60;line-height:1.8}
-input{
-width:100%;padding:14px;
-border:1px solid #c9a878;
-background:#fffdf8;
-border-radius:5px;text-align:center;
-font-size:17px;outline:none;
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px 25px;
+  text-align: center;
+  background: #fff9ed;
+  border: 1px solid #b89a62;
+  outline: 4px double #b89a62;
+  outline-offset: 5px;
+  box-shadow: 0 12px 35px #60402b22;
 }
-button{
-width:100%;padding:14px;margin-top:15px;
-background:#702b3b;color:#fff8eb;
-border:0;border-radius:5px;
-font-size:16px;cursor:pointer;
+
+.small {
+  color: #a58a58;
+  letter-spacing: 3px;
+  font-size: 12px;
 }
-button:hover{background:#51202d}
-.small{font-size:12px;margin-top:25px;color:#aa927d}
-#surprise{display:none}
-.heart{font-size:35px;color:#a64c60}
+
+.cat {
+  margin: 22px auto;
+}
+
+.cat img {
+  width: 190px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+h1 {
+  font-size: 42px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.subtitle {
+  font-size: 19px;
+  color: #9b7950;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #b89a62;
+  background: #fffaf0;
+  color: #642c35;
+  font-family: inherit;
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  background: #71323d;
+  color: #fff8e8;
+  border: 1px solid #b89a62;
+  font-family: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#message {
+  min-height: 25px;
+  margin-top: 15px;
+  font-size: 17px;
+}
+
+#gift {
+  display: none;
+  margin-top: 25px;
+}
+
+#gift h2 {
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.decoration {
+  font-size: 27px;
+  margin: 15px 0;
+}
+
+.footer {
+  margin-top: 28px;
+  color: #a58a58;
+  font-size: 15px;
+}
 </style>
 </head>
-<body>
-<div class="card" id="login">
-<div class="cat">🐱🎅🏻</div>
-<h1>To My Cat</h1>
-<p>A little surprise, made with love.</p>
-<input id="password" type="password" placeholder="Enter the secret password">
-<button onclick="openGift()">Open ♡</button>
-<p id="error" style="color:#a52b40"></p>
-<div class="small">Made especially for you · 2027</div>
-</div>
 
-<div class="card" id="surprise">
-<div class="cat">🐱</div>
-<div class="heart">♡</div>
-<h1>Happy New Year</h1>
-<p>To my favorite person...</p>
-<p>
-A new year is here, and I just want you to know
-that having you in my life makes everything
-a little more beautiful.
-</p>
-<p>
-I hope this year brings you happiness,
-peace, and everything your heart wishes for.
-</p>
-<h2>You're my favorite little universe.</h2>
-<div class="heart">♡</div>
-<div class="small">Forever a little piece of my heart.</div>
-</div>
+<body>
+
+<main class="card">
+
+  <div class="small">A LITTLE CHRISTMAS MAGIC</div>
+
+  <div class="cat">
+    <img src="file_0000000021249246be63a42fbb180146.png" alt="Our picture">
+  </div>
+
+  <h1>just for mamy</h1>
+
+  <div class="subtitle">
+    A little gift made with love ♡
+  </div>
+
+  <div id="login">
+
+    <div class="small">ENTER YOUR SECRET PASSWORD</div>
+
+    <input
+      id="password"
+      type="password"
+      placeholder="Your password..."
+      autocomplete="off"
+    >
+
+    <button onclick="openGift()">Open ♡</button>
+
+    <div id="message"></div>
+
+  </div>
+
+  <div id="gift">
+
+    <div class="decoration">🎄 ✨ 🎁</div>
+
+    <h2>Welcome, my cat ♡</h2>
+
+    <p style="font-size:21px">
+      This little corner of the world was made just for you.
+    </p>
+
+    <div class="decoration">♡ ✨ ♡</div>
+
+    <p>Our little story starts here...</p>
+
+  </div>
+
+  <div class="footer">
+    Made with love · To My Cat ♡
+  </div>
+
+</main>
 
 <script>
-function openGift(){
-const pass=document.getElementById('password').value;
-if(pass!=='meow'){
-document.getElementById('error').textContent='Wrong password, try again ♡';
-return;
+
+const openingDate = new Date("2027-01-01T00:00:00+02:00");
+
+function openGift() {
+
+  const now = new Date();
+
+  if (now < openingDate) {
+    document.getElementById("message").textContent =
+      "A little more patience... ♡";
+    return;
+  }
+
+  const password = document.getElementById("password").value;
+
+  if (password === "meow") {
+
+    document.getElementById("login").style.display = "none";
+    document.getElementById("gift").style.display = "block";
+
+  } else {
+
+    document.getElementById("message").textContent =
+      "Oops! Try again, my cat ♡";
+
+  }
 }
-const start=new Date('2027-01-01T00:00:00+02:00');
-if(new Date()<start){
-document.getElementById('error').textContent='Your surprise will be ready on January 1st ♡';
-return;
-}
-document.getElementById('login').style.display='none';
-document.getElementById('surprise').style.display='block';
-}
-document.getElementById('password').addEventListener('keydown',function(e){
-if(e.key==='Enter')openGift();
+
+document.getElementById("password").addEventListener("keydown", e => {
+  if (e.key === "Enter") openGift();
 });
+
 </script>
+
 </body>
 </html>
