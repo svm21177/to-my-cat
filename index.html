@@ -1,356 +1,307 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>To My Cat ♡</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3e4cb;color:#64121b;font-family:Georgia,serif}
+:root{--wine:#64121b;--gold:#d4a64c;--cream:#f5e8d2;--paper:#fffaf1}
+body{margin:0;background:#f3e4cb;color:var(--wine);font-family:Georgia,serif}
+button{cursor:pointer;font-family:inherit}
 .page{width:min(100%,520px);margin:auto;position:relative;aspect-ratio:865/1536;overflow:hidden}
 .design{width:100%;height:100%;object-fit:fill}
-.password{position:absolute;left:9%;top:48.7%;width:82%;height:7.7%;border:3px solid #64121b;border-radius:100px;background:#fff0dc;color:#64121b;padding:0 5% 0 20%;font-size:22px;outline:none}
-.open{position:absolute;left:21.5%;top:58.3%;width:57%;height:8.3%;border:3px solid #d4a64c;border-radius:100px;background:#680d19;color:#f8e8ce;font-size:32px;font-style:italic}
-.message{position:absolute;top:67%;width:100%;text-align:center;font-size:15px}
-.gift{display:none;min-height:100vh;padding:45px 25px;text-align:center;background:#f5e8d2}
-.gift h1{font-size:38px}
-.gift p{font-size:21px;line-height:1.8;white-space:pre-line}
-.gift img{max-width:100%;max-height:350px;border-radius:12px;margin-top:20px}
-#adminPage{display:none;max-width:520px;margin:auto;padding:25px 20px;min-height:100vh;background:#f5e8d2}
+.password{position:absolute;left:9%;top:48.7%;width:82%;height:7.7%;border:3px solid var(--wine);border-radius:100px;background:#fff0dc;color:var(--wine);padding:0 5% 0 20%;font-size:22px;outline:none}
+.open{position:absolute;left:21.5%;top:58.3%;width:57%;height:8.3%;border:3px solid var(--gold);border-radius:100px;background:#680d19;color:#f8e8ce;font-size:32px;font-style:italic}
+.message{position:absolute;top:67%;width:100%;text-align:center;font-size:15px;padding:0 12px}
+.gift{display:none;min-height:100vh;padding:38px 18px 60px;text-align:center;background:linear-gradient(180deg,#f8eedc,#f1dfc4)}
+.gift-wrap{max-width:620px;margin:auto}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:11px;color:#a77d60}
+.gift h1{font-size:clamp(32px,8vw,46px);margin:12px 0;color:var(--wine)}
+.gift p{font-size:19px;line-height:1.8;white-space:pre-line}
+.heartline{font-size:34px;margin:18px 0;color:#9c3440}
+.panel{margin:26px auto;padding:22px 16px;border:1px solid #d8b98c;border-radius:18px;background:#fff8eb;box-shadow:0 8px 24px #64121b12}
+.panel h2{font-size:25px;margin:0 0 16px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gallery img{width:100%;height:190px;object-fit:cover;border-radius:12px;background:#ead8bd}
+.gallery img:only-child{grid-column:1/-1;height:auto;max-height:420px;object-fit:contain}
+.song{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #ead8bd;text-align:left}
+.song:last-child{border-bottom:0}
+.song-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.song audio{width:100%;max-width:230px}
+.empty{font-size:15px;color:#98745e}
+#adminPage{display:none;max-width:560px;margin:auto;padding:25px 18px;min-height:100vh;background:var(--cream)}
 h2{text-align:center}
-input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #b58a66;border-radius:9px;font-size:16px;background:#fffaf1;color:#64121b}
-textarea{min-height:150px;resize:vertical}
-button{cursor:pointer}
+label{display:block;text-align:left;font-size:15px}
+input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #b58a66;border-radius:9px;font-size:16px;background:var(--paper);color:var(--wine)}
+textarea{min-height:130px;resize:vertical}
 .adminBtn{width:100%;padding:13px;margin:6px 0;border:0;border-radius:9px;background:#680d19;color:#fff0dc;font-size:17px}
 .secondary{background:#a77d60}
-#adminMessage{text-align:center;white-space:pre-wrap}
+#adminMessage{text-align:center;white-space:pre-wrap;line-height:1.5}
 .hidden{display:none!important}
+.smallnote{font-size:13px;line-height:1.5;color:#896b55;text-align:left}
+.filebox{padding:14px;border:1px dashed #b58a66;border-radius:12px;margin:8px 0 14px;background:#fff8eb}
+.filebox input{padding:8px;background:transparent;border:0;margin:4px 0}
+@media(max-width:420px){.gallery img{height:145px}.song{display:block}.song audio{max-width:100%;margin-top:8px}}
 </style>
 </head>
-
 <body>
 
-<!-- VISITOR LOGIN -->
 <div class="page" id="loginPage">
-<img class="design"
-src="file_0000000021249246be63a42fbb180146.png"
-alt="To My Cat">
-
-<input class="password" id="visitorPassword"
-type="password" placeholder="Password...">
-
-<button class="open" onclick="openGift()">Open</button>
-
-<div class="message" id="visitorMessage"></div>
+  <img class="design" src="file_0000000021249246be63a42fbb180146.png" alt="To My Cat">
+  <input class="password" id="visitorPassword" type="password" placeholder="Password..." autocomplete="off">
+  <button class="open" onclick="openGift()">Open</button>
+  <div class="message" id="visitorMessage"></div>
 </div>
 
-<!-- GIFT PAGE -->
 <div class="gift" id="giftPage">
-<h1 id="welcomeTitle">Happy New Year ♡</h1>
-<p id="welcomeMessage">Welcome, my cat.
+  <div class="gift-wrap">
+    <div class="eyebrow">A little world made for you</div>
+    <h1 id="welcomeTitle">Happy New Year ♡</h1>
+    <p id="welcomeMessage">Welcome, my cat.
 This little world was made just for you.
 
 There's something special waiting for you...</p>
-<div style="font-size:55px">♡ 🎁 ♡</div>
-<img id="giftImage" class="hidden" alt="A special memory">
+    <div class="heartline">♡　✦　♡</div>
+    <img id="giftImage" class="hidden" alt="A special memory" style="max-width:100%;max-height:350px;border-radius:14px">
+    <section class="panel">
+      <h2>Our little memories</h2>
+      <div id="photoGallery" class="gallery"><p class="empty">Our photos will be here ♡</p></div>
+    </section>
+    <section class="panel">
+      <h2>A song for you</h2>
+      <div id="songList"><p class="empty">Your chosen songs will be here ♡</p></div>
+    </section>
+    <div class="heartline">Made with love ♡</div>
+  </div>
 </div>
 
-<!-- ADMIN LOGIN AND DASHBOARD -->
 <div id="adminPage">
+  <div id="adminLogin">
+    <h2>Admin Login ♡</h2>
+    <p>Welcome back.</p>
+    <label>Email</label>
+    <input id="adminEmail" type="email" placeholder="Your admin email">
+    <label>Password</label>
+    <input id="adminPassword" type="password" placeholder="Admin password">
+    <button class="adminBtn" onclick="adminLogin()">Login</button>
+    <button class="adminBtn secondary" onclick="resetAdminPassword()">Forgot Password?</button>
+  </div>
 
-<div id="adminLogin">
-<h2>Admin Login ♡</h2>
-<p>Welcome back.</p>
+  <div id="dashboard" class="hidden">
+    <h2>To My Cat - Dashboard</h2>
+    <label>Welcome Title</label>
+    <input id="editTitle" placeholder="Welcome title">
+    <label>Welcome Message</label>
+    <textarea id="editMessage" placeholder="Write your message here..."></textarea>
+    <label>Optional main image URL</label>
+    <input id="editImage" placeholder="https://...">
 
-<label>Email</label>
-<input id="adminEmail" type="email"
-placeholder="Your admin email">
+    <div class="filebox">
+      <label>Choose photos from your phone</label>
+      <input id="photoFiles" type="file" accept="image/*" multiple>
+      <p class="smallnote">You can select more than one photo. They'll be uploaded and saved to your gallery.</p>
+      <button class="adminBtn" onclick="uploadPhotos()">Upload Photos</button>
+    </div>
 
-<label>Password</label>
-<input id="adminPassword" type="password"
-placeholder="Admin password">
+    <div class="filebox">
+      <label>Choose songs from your phone</label>
+      <input id="songFiles" type="file" accept="audio/*" multiple>
+      <p class="smallnote">Choose audio files you have permission to use. They'll appear with a player on the gift page.</p>
+      <button class="adminBtn" onclick="uploadSongs()">Upload Songs</button>
+    </div>
 
-<button class="adminBtn" onclick="adminLogin()">Login</button>
-
-<button class="adminBtn secondary"
-onclick="resetAdminPassword()">Forgot Password?</button>
-</div>
-
-<div id="dashboard" class="hidden">
-<h2>To My Cat - Dashboard</h2>
-
-<label>Welcome Title</label>
-<input id="editTitle" placeholder="Welcome title">
-
-<label>Welcome Message</label>
-<textarea id="editMessage"
-placeholder="Write your message here..."></textarea>
-
-<label>Gift Image URL</label>
-<input id="editImage" placeholder="https://...">
-
-<button class="adminBtn" onclick="saveContent()">Save Changes</button>
-
-<button class="adminBtn secondary"
-onclick="loadAdminContent()">Reload Content</button>
-
-<button class="adminBtn secondary"
-onclick="adminLogout()">Logout</button>
-</div>
-
-<p id="adminMessage"></p>
+    <button class="adminBtn" onclick="saveContent()">Save Text & Image URL</button>
+    <button class="adminBtn secondary" onclick="loadAdminContent()">Reload Content</button>
+    <button class="adminBtn secondary" onclick="adminLogout()">Logout</button>
+  </div>
+  <p id="adminMessage"></p>
 </div>
 
 <script>
-const SUPABASE_URL =
-"https://jvgdztthddmzkouzwrnh.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_KsbHd7sfopCpN8K2W4HhWQ_RzzSwr-a";
-
+const SUPABASE_URL = "https://jvgdztthddmzkouzwrnh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_KsbHd7sfopCpN8K2W4HhWQ_RzzSwr-a";
 const ADMIN_EMAIL = "sh9396944@gmail.com";
 const VISITOR_PASSWORD = "meow";
+const PREVIEW_PASSWORD = "preview";
 const OPEN_DATE = "2027-01-01";
-
-const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+const BUCKET = "gift-media";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let welcomeData = {
-title:"Happy New Year ♡",
-message:"Welcome, my cat.\nThis little world was made just for you.\n\nThere's something special waiting for you...",
-image:""
+  title:"Happy New Year ♡",
+  message:"Welcome, my cat.\nThis little world was made just for you.\n\nThere's something special waiting for you...",
+  image:"",
+  photos:[],
+  songs:[]
 };
 
 function cairoDate(){
-return new Intl.DateTimeFormat("en-CA",{
-timeZone:"Africa/Cairo",
-year:"numeric",
-month:"2-digit",
-day:"2-digit"
-}).format(new Date());
+  return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+}
+function showMessage(id,text){ document.getElementById(id).textContent=text; }
+
+function normalizeContent(value){
+  if(typeof value==="string"){ try{value=JSON.parse(value)}catch(e){} }
+  if(value && typeof value==="object") welcomeData={...welcomeData,...value};
 }
 
-function showMessage(id,text){
-document.getElementById(id).textContent=text;
+async function fetchContent(){
+  const {data,error}=await db.from("site_content").select("content_key,content_value").eq("content_key","welcome").maybeSingle();
+  if(error){console.error(error);return error}
+  if(data && data.content_value) normalizeContent(data.content_value);
+  return null;
 }
 
-async function loadContent(){
-const {data,error}=await db
-.from("site_content")
-.select("content_key,content_value")
-.eq("content_key","welcome")
-.maybeSingle();
+function renderGift(){
+  document.getElementById("welcomeTitle").textContent=welcomeData.title || "Happy New Year ♡";
+  document.getElementById("welcomeMessage").textContent=welcomeData.message || "";
+  const mainImage=document.getElementById("giftImage");
+  if(welcomeData.image){mainImage.src=welcomeData.image;mainImage.classList.remove("hidden")}
+  else{mainImage.removeAttribute("src");mainImage.classList.add("hidden")}
 
-if(!error && data && data.content_value){
-let value=data.content_value;
+  const gallery=document.getElementById("photoGallery");
+  gallery.innerHTML="";
+  const photos=Array.isArray(welcomeData.photos)?welcomeData.photos:[];
+  if(!photos.length){gallery.innerHTML='<p class="empty">Our photos will be here ♡</p>'}
+  else photos.forEach(item=>{
+    const img=document.createElement("img");
+    img.src=item.url;img.alt=item.name || "A memory";img.loading="lazy";
+    gallery.appendChild(img);
+  });
 
-if(typeof value==="string"){
-try{value=JSON.parse(value)}catch(e){}
+  const songList=document.getElementById("songList");
+  songList.innerHTML="";
+  const songs=Array.isArray(welcomeData.songs)?welcomeData.songs:[];
+  if(!songs.length){songList.innerHTML='<p class="empty">Your chosen songs will be here ♡</p>'}
+  else songs.forEach(item=>{
+    const wrap=document.createElement("div");wrap.className="song";
+    const name=document.createElement("div");name.className="song-name";name.textContent=item.name || "A song for you";
+    const audio=document.createElement("audio");audio.controls=true;audio.preload="none";audio.src=item.url;
+    wrap.append(name,audio);songList.appendChild(wrap);
+  });
 }
 
-if(value && typeof value==="object"){
-welcomeData={...welcomeData,...value};
+async function openGift(){
+  const password=document.getElementById("visitorPassword").value;
+  const isPreview=password===PREVIEW_PASSWORD;
+  if(!isPreview && cairoDate()<OPEN_DATE){
+    showMessage("visitorMessage","A little more patience ♡ Use the preview password to look now.");
+    return;
+  }
+  if(!isPreview && password!==VISITOR_PASSWORD){
+    showMessage("visitorMessage","Wrong password, try again ♡");return;
+  }
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("giftPage").style.display="block";
+  await fetchContent();
+  renderGift();
 }
-}
-
-document.getElementById("welcomeTitle").textContent=
-welcomeData.title;
-
-document.getElementById("welcomeMessage").textContent=
-welcomeData.message;
-
-const image=document.getElementById("giftImage");
-
-if(welcomeData.image){
-image.src=welcomeData.image;
-image.classList.remove("hidden");
-}else{
-image.classList.add("hidden");
-}
-}
-
-function openGift(){
-const status=cairoDate();
-
-if(status<OPEN_DATE){
-showMessage("visitorMessage","A little more patience ♡");
-return;
-}
-
-if(document.getElementById("visitorPassword").value
-!==VISITOR_PASSWORD){
-showMessage("visitorMessage","Wrong password, try again ♡");
-return;
-}
-
-document.getElementById("loginPage").style.display="none";
-document.getElementById("giftPage").style.display="block";
-loadContent();
-}
-
-document.getElementById("visitorPassword")
-.addEventListener("keydown",e=>{
-if(e.key==="Enter")openGift();
-});
-
-// ADMIN LOGIN
+document.getElementById("visitorPassword").addEventListener("keydown",e=>{if(e.key==="Enter")openGift()});
 
 async function adminLogin(){
-const email=document.getElementById("adminEmail").value.trim();
-const password=document.getElementById("adminPassword").value;
-
-if(email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
-showMessage("adminMessage","This email is not authorized.");
-return;
+  const email=document.getElementById("adminEmail").value.trim();
+  const password=document.getElementById("adminPassword").value;
+  if(email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){showMessage("adminMessage","This email is not authorized.");return}
+  const {error}=await db.auth.signInWithPassword({email,password});
+  if(error){showMessage("adminMessage",error.message);return}
+  document.getElementById("adminLogin").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  await loadAdminContent();
 }
-
-const {data,error}=await db.auth.signInWithPassword({
-email:email,
-password:password
-});
-
-if(error){
-showMessage("adminMessage",error.message);
-return;
-}
-
-document.getElementById("adminLogin").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-
-await loadAdminContent();
-}
-
 async function resetAdminPassword(){
-const {error}=await db.auth.resetPasswordForEmail(
-ADMIN_EMAIL,
-{
-redirectTo:window.location.origin+
-window.location.pathname+"?admin=1"
+  const {error}=await db.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo:window.location.origin+window.location.pathname+"?admin=1"});
+  showMessage("adminMessage",error?error.message:"Password reset email sent. Check your Gmail.");
 }
-);
-
-if(error){
-showMessage("adminMessage",error.message);
-}else{
-showMessage("adminMessage",
-"Password reset email sent. Check your Gmail.");
-}
-}
-
-// LOAD ADMIN CONTENT
 
 async function loadAdminContent(){
-const {data,error}=await db
-.from("site_content")
-.select("content_key,content_value")
-.eq("content_key","welcome")
-.maybeSingle();
-
-if(error){
-showMessage("adminMessage",error.message);
-return;
+  const error=await fetchContent();
+  if(error){showMessage("adminMessage",error.message);return}
+  document.getElementById("editTitle").value=welcomeData.title || "";
+  document.getElementById("editMessage").value=welcomeData.message || "";
+  document.getElementById("editImage").value=welcomeData.image || "";
+  showMessage("adminMessage","Content loaded.");
 }
 
-if(data && data.content_value){
-let value=data.content_value;
-if(typeof value==="string"){
-try{value=JSON.parse(value)}catch(e){}
+async function saveAllContent(message){
+  const {data:{user}}=await db.auth.getUser();
+  if(!user || !user.email || user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+    showMessage("adminMessage","Please login again.");return false;
+  }
+  const {error}=await db.from("site_content").upsert({
+    content_key:"welcome",
+    content_value:welcomeData
+  },{onConflict:"content_key"});
+  if(error){showMessage("adminMessage","Save failed: "+error.message);return false}
+  showMessage("adminMessage",message || "Changes saved successfully ♡");
+  return true;
 }
-if(value && typeof value==="object"){
-welcomeData={...welcomeData,...value};
-}
-}
-
-document.getElementById("editTitle").value=welcomeData.title;
-document.getElementById("editMessage").value=welcomeData.message;
-document.getElementById("editImage").value=welcomeData.image||"";
-
-showMessage("adminMessage","Content loaded.");
-}
-
-// SAVE CONTENT
 
 async function saveContent(){
-const {data:{user},error:authError}=await db.auth.getUser();
-
-if(authError || !user ||
-user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
-showMessage("adminMessage","Please login again.");
-return;
+  welcomeData.title=document.getElementById("editTitle").value;
+  welcomeData.message=document.getElementById("editMessage").value;
+  welcomeData.image=document.getElementById("editImage").value.trim();
+  await saveAllContent("Text and image URL saved ♡");
 }
 
-const newContent={
-title:document.getElementById("editTitle").value,
-message:document.getElementById("editMessage").value,
-image:document.getElementById("editImage").value.trim()
-};
-
-const {error}=await db
-.from("site_content")
-.upsert({
-content_key:"welcome",
-content_value:newContent
-},{onConflict:"content_key"});
-
-if(error){
-showMessage("adminMessage",
-"Save failed: "+error.message);
-return;
+function safeFileName(name){return name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90)}
+async function uploadFiles(inputId,kind){
+  const input=document.getElementById(inputId);
+  const files=Array.from(input.files || []);
+  if(!files.length){showMessage("adminMessage","Choose at least one "+(kind==="photos"?"photo":"song")+" first.");return}
+  const {data:{user}}=await db.auth.getUser();
+  if(!user || user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+    showMessage("adminMessage","Please login again.");return;
+  }
+  showMessage("adminMessage","Uploading "+files.length+" file(s)...");
+  const added=[];
+  for(const file of files){
+    const path=kind+"/"+Date.now()+"_"+Math.random().toString(36).slice(2,8)+"_"+safeFileName(file.name);
+    const {error}=await db.storage.from(BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type || undefined});
+    if(error){showMessage("adminMessage","Upload failed for "+file.name+": "+error.message);return}
+    const {data}=db.storage.from(BUCKET).getPublicUrl(path);
+    added.push({name:file.name,url:data.publicUrl});
+  }
+  if(kind==="photos") welcomeData.photos=[...(welcomeData.photos||[]),...added];
+  else welcomeData.songs=[...(welcomeData.songs||[]),...added];
+  const saved=await saveAllContent(added.length+" file(s) uploaded and saved ♡");
+  if(saved){input.value="";}
 }
-
-welcomeData=newContent;
-showMessage("adminMessage","Changes saved successfully ♡");
-}
+async function uploadPhotos(){await uploadFiles("photoFiles","photos")}
+async function uploadSongs(){await uploadFiles("songFiles","songs")}
 
 async function adminLogout(){
-await db.auth.signOut();
-
-document.getElementById("dashboard").classList.add("hidden");
-document.getElementById("adminLogin").classList.remove("hidden");
-document.getElementById("adminPassword").value="";
-
-showMessage("adminMessage","Logged out.");
+  await db.auth.signOut();
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("adminLogin").classList.remove("hidden");
+  document.getElementById("adminPassword").value="";
+  showMessage("adminMessage","Logged out.");
 }
-
-// PASSWORD RECOVERY
 
 db.auth.onAuthStateChange((event,session)=>{
-if(event==="PASSWORD_RECOVERY"){
-document.getElementById("adminPage").style.display="block";
-document.getElementById("adminLogin").classList.add("hidden");
-showMessage("adminMessage",
-"Password recovery detected. Set your new password through the recovery flow.");
-}
+  if(event==="PASSWORD_RECOVERY"){
+    document.getElementById("adminPage").style.display="block";
+    document.getElementById("adminLogin").classList.add("hidden");
+    showMessage("adminMessage","Recovery link opened. Password update screen still needs setup.");
+  }
 });
 
-// ROUTING
-
 async function startSite(){
-const params=new URLSearchParams(window.location.search);
-
-if(params.get("admin")==="1"){
-document.getElementById("loginPage").style.display="none";
-document.getElementById("giftPage").style.display="none";
-document.getElementById("adminPage").style.display="block";
-
-const {data:{session}}=await db.auth.getSession();
-
-if(session && session.user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
-document.getElementById("adminLogin").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-await loadAdminContent();
+  const params=new URLSearchParams(window.location.search);
+  if(params.get("admin")==="1"){
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("giftPage").style.display="none";
+    document.getElementById("adminPage").style.display="block";
+    const {data:{session}}=await db.auth.getSession();
+    if(session && session.user.email && session.user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+      document.getElementById("adminLogin").classList.add("hidden");
+      document.getElementById("dashboard").classList.remove("hidden");
+      await loadAdminContent();
+    }
+  }
 }
-}
-}
-
 startSite();
 </script>
-
 </body>
 </html>
