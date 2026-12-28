@@ -6,268 +6,350 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>To My Cat ♡</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #f3e4cb;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.page {
-  width: min(100%, 520px);
-  position: relative;
-  aspect-ratio: 865 / 1536;
-  overflow: hidden;
-}
-
-.design {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-}
-
-.password {
-  position: absolute;
-  left: 9%;
-  top: 48.7%;
-  width: 82%;
-  height: 7.7%;
-  border: 3px solid #64121b;
-  border-radius: 100px;
-  background: #fff0dc;
-  color: #64121b;
-  padding: 0 5% 0 20%;
-  font-family: Georgia, serif;
-  font-size: clamp(16px, 5vw, 27px);
-  outline: none;
-}
-
-.password::placeholder {
-  color: #a77d60;
-}
-
-.open {
-  position: absolute;
-  left: 21.5%;
-  top: 58.3%;
-  width: 57%;
-  height: 8.3%;
-  border: 3px solid #d4a64c;
-  border-radius: 100px;
-  background: #680d19;
-  color: #f8e8ce;
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-size: clamp(25px, 7vw, 39px);
-  cursor: pointer;
-}
-
-.open:active {
-  transform: scale(.97);
-}
-
-.message {
-  position: absolute;
-  top: 67%;
-  width: 100%;
-  text-align: center;
-  color: #64121b;
-  font-family: Georgia, serif;
-  font-size: 15px;
-}
-
-.gift {
-  display: none;
-  min-height: 100vh;
-  width: 100%;
-  padding: 45px 25px;
-  text-align: center;
-  background: #f5e8d2;
-  color: #64121b;
-  font-family: Georgia, serif;
-}
-
-.gift h1 { font-size: 38px; }
-
-.gift p {
-  font-size: 21px;
-  line-height: 1.8;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f3e4cb;color:#64121b;font-family:Georgia,serif}
+.page{width:min(100%,520px);margin:auto;position:relative;aspect-ratio:865/1536;overflow:hidden}
+.design{width:100%;height:100%;object-fit:fill}
+.password{position:absolute;left:9%;top:48.7%;width:82%;height:7.7%;border:3px solid #64121b;border-radius:100px;background:#fff0dc;color:#64121b;padding:0 5% 0 20%;font-size:22px;outline:none}
+.open{position:absolute;left:21.5%;top:58.3%;width:57%;height:8.3%;border:3px solid #d4a64c;border-radius:100px;background:#680d19;color:#f8e8ce;font-size:32px;font-style:italic}
+.message{position:absolute;top:67%;width:100%;text-align:center;font-size:15px}
+.gift{display:none;min-height:100vh;padding:45px 25px;text-align:center;background:#f5e8d2}
+.gift h1{font-size:38px}
+.gift p{font-size:21px;line-height:1.8;white-space:pre-line}
+.gift img{max-width:100%;max-height:350px;border-radius:12px;margin-top:20px}
+#adminPage{display:none;max-width:520px;margin:auto;padding:25px 20px;min-height:100vh;background:#f5e8d2}
+h2{text-align:center}
+input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #b58a66;border-radius:9px;font-size:16px;background:#fffaf1;color:#64121b}
+textarea{min-height:150px;resize:vertical}
+button{cursor:pointer}
+.adminBtn{width:100%;padding:13px;margin:6px 0;border:0;border-radius:9px;background:#680d19;color:#fff0dc;font-size:17px}
+.secondary{background:#a77d60}
+#adminMessage{text-align:center;white-space:pre-wrap}
+.hidden{display:none!important}
 </style>
 </head>
 
 <body>
 
+<!-- VISITOR LOGIN -->
 <div class="page" id="loginPage">
+<img class="design"
+src="file_0000000021249246be63a42fbb180146.png"
+alt="To My Cat">
 
-  <img
-    class="design"
-    src="file_0000000021249246be63a42fbb180146.png"
-    alt="To My Cat New Year design"
-  >
+<input class="password" id="visitorPassword"
+type="password" placeholder="Password...">
 
-  <input
-    class="password"
-    id="password"
-    type="password"
-    placeholder="Password..."
-    autocomplete="off"
-  >
+<button class="open" onclick="openGift()">Open</button>
 
-  <button class="open" id="openButton" onclick="openGift()">
-    Open
-  </button>
-
-  <div class="message" id="message"></div>
+<div class="message" id="visitorMessage"></div>
 </div>
 
+<!-- GIFT PAGE -->
 <div class="gift" id="giftPage">
-  <h1 id="welcomeTitle">Happy New Year ♡</h1>
+<h1 id="welcomeTitle">Happy New Year ♡</h1>
+<p id="welcomeMessage">Welcome, my cat.
+This little world was made just for you.
 
-  <p id="welcomeMessage">
-    Welcome, my cat.
-    <br>
-    This little world was made just for you.
-    <br><br>
-    There's something special waiting for you...
-  </p>
+There's something special waiting for you...</p>
+<div style="font-size:55px">♡ 🎁 ♡</div>
+<img id="giftImage" class="hidden" alt="A special memory">
+</div>
 
-  <div style="font-size:55px">♡ 🎁 ♡</div>
+<!-- ADMIN LOGIN AND DASHBOARD -->
+<div id="adminPage">
+
+<div id="adminLogin">
+<h2>Admin Login ♡</h2>
+<p>Welcome back.</p>
+
+<label>Email</label>
+<input id="adminEmail" type="email"
+placeholder="Your admin email">
+
+<label>Password</label>
+<input id="adminPassword" type="password"
+placeholder="Admin password">
+
+<button class="adminBtn" onclick="adminLogin()">Login</button>
+
+<button class="adminBtn secondary"
+onclick="resetAdminPassword()">Forgot Password?</button>
+</div>
+
+<div id="dashboard" class="hidden">
+<h2>To My Cat - Dashboard</h2>
+
+<label>Welcome Title</label>
+<input id="editTitle" placeholder="Welcome title">
+
+<label>Welcome Message</label>
+<textarea id="editMessage"
+placeholder="Write your message here..."></textarea>
+
+<label>Gift Image URL</label>
+<input id="editImage" placeholder="https://...">
+
+<button class="adminBtn" onclick="saveContent()">Save Changes</button>
+
+<button class="adminBtn secondary"
+onclick="loadAdminContent()">Reload Content</button>
+
+<button class="adminBtn secondary"
+onclick="adminLogout()">Logout</button>
+</div>
+
+<p id="adminMessage"></p>
 </div>
 
 <script>
-
-// Supabase connection
 const SUPABASE_URL =
 "https://jvgdztthddmzkouzwrnh.supabase.co";
 
 const SUPABASE_KEY =
 "sb_publishable_KsbHd7sfopCpN8K2W4HhWQ_RzzSwr-a";
 
-// Visitor password
+const ADMIN_EMAIL = "sh9396944@gmail.com";
 const VISITOR_PASSWORD = "meow";
+const OPEN_DATE = "2027-01-01";
 
-// Default settings
-let OPEN_DATE = "2027-01-01";
-let CLOSE_DATE = "2027-01-05";
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-let siteData = {
-  welcome: {
-    title: "Happy New Year ♡",
-    message: "Welcome, my cat.<br>This little world was made just for you.<br><br>There's something special waiting for you..."
-  }
+let welcomeData = {
+title:"Happy New Year ♡",
+message:"Welcome, my cat.\nThis little world was made just for you.\n\nThere's something special waiting for you...",
+image:""
 };
 
-// Get content from Supabase
-async function loadSiteContent() {
-  const message = document.getElementById("message");
-
-  try {
-    const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/site_content?select=content_key,content_value`,
-      {
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": `Bearer ${SUPABASE_KEY}`
-        }
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error("Database connection failed");
-    }
-
-    const rows = await response.json();
-
-    rows.forEach(row => {
-      siteData[row.content_key] = row.content_value;
-    });
-
-    // Load welcome content
-    if (siteData.welcome) {
-      document.getElementById("welcomeTitle").textContent =
-        siteData.welcome.title || "Happy New Year ♡";
-
-      document.getElementById("welcomeMessage").textContent =
-        siteData.welcome.message ||
-        "Welcome, my cat. This little world was made just for you.";
-    }
-
-    // Load dates
-    if (siteData.settings) {
-      OPEN_DATE = siteData.settings.opening_date || OPEN_DATE;
-      CLOSE_DATE = siteData.settings.closing_date || CLOSE_DATE;
-    }
-
-    message.textContent = "";
-
-  } catch (error) {
-    console.error(error);
-    message.textContent = "Using default settings ♡";
-  }
+function cairoDate(){
+return new Intl.DateTimeFormat("en-CA",{
+timeZone:"Africa/Cairo",
+year:"numeric",
+month:"2-digit",
+day:"2-digit"
+}).format(new Date());
 }
 
-// Check opening and closing dates
-function checkDates() {
-  const today = new Date().toLocaleDateString("en-CA", {
-    timeZone: "Africa/Cairo"
-  });
-
-  if (today < OPEN_DATE) {
-    return "early";
-  }
-
-  if (today > CLOSE_DATE) {
-    return "closed";
-  }
-
-  return "open";
+function showMessage(id,text){
+document.getElementById(id).textContent=text;
 }
 
-// Open gift
-function openGift() {
-  const password =
-    document.getElementById("password").value;
+async function loadContent(){
+const {data,error}=await db
+.from("site_content")
+.select("content_key,content_value")
+.eq("content_key","welcome")
+.maybeSingle();
 
-  const message =
-    document.getElementById("message");
+if(!error && data && data.content_value){
+let value=data.content_value;
 
-  const dateStatus = checkDates();
-
-  if (dateStatus === "early") {
-    message.textContent = "A little more patience ♡";
-    return;
-  }
-
-  if (dateStatus === "closed") {
-    message.textContent = "This little world is closed ♡";
-    return;
-  }
-
-  if (password !== VISITOR_PASSWORD) {
-    message.textContent = "Wrong password, try again ♡";
-    return;
-  }
-
-  document.getElementById("loginPage").style.display = "none";
-  document.getElementById("giftPage").style.display = "block";
+if(typeof value==="string"){
+try{value=JSON.parse(value)}catch(e){}
 }
 
-// Enter key
-document.getElementById("password")
-.addEventListener("keydown", function(e) {
-  if (e.key === "Enter") openGift();
+if(value && typeof value==="object"){
+welcomeData={...welcomeData,...value};
+}
+}
+
+document.getElementById("welcomeTitle").textContent=
+welcomeData.title;
+
+document.getElementById("welcomeMessage").textContent=
+welcomeData.message;
+
+const image=document.getElementById("giftImage");
+
+if(welcomeData.image){
+image.src=welcomeData.image;
+image.classList.remove("hidden");
+}else{
+image.classList.add("hidden");
+}
+}
+
+function openGift(){
+const status=cairoDate();
+
+if(status<OPEN_DATE){
+showMessage("visitorMessage","A little more patience ♡");
+return;
+}
+
+if(document.getElementById("visitorPassword").value
+!==VISITOR_PASSWORD){
+showMessage("visitorMessage","Wrong password, try again ♡");
+return;
+}
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("giftPage").style.display="block";
+loadContent();
+}
+
+document.getElementById("visitorPassword")
+.addEventListener("keydown",e=>{
+if(e.key==="Enter")openGift();
 });
 
-// Load database
-loadSiteContent();
+// ADMIN LOGIN
 
+async function adminLogin(){
+const email=document.getElementById("adminEmail").value.trim();
+const password=document.getElementById("adminPassword").value;
+
+if(email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+showMessage("adminMessage","This email is not authorized.");
+return;
+}
+
+const {data,error}=await db.auth.signInWithPassword({
+email:email,
+password:password
+});
+
+if(error){
+showMessage("adminMessage",error.message);
+return;
+}
+
+document.getElementById("adminLogin").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+
+await loadAdminContent();
+}
+
+async function resetAdminPassword(){
+const {error}=await db.auth.resetPasswordForEmail(
+ADMIN_EMAIL,
+{
+redirectTo:window.location.origin+
+window.location.pathname+"?admin=1"
+}
+);
+
+if(error){
+showMessage("adminMessage",error.message);
+}else{
+showMessage("adminMessage",
+"Password reset email sent. Check your Gmail.");
+}
+}
+
+// LOAD ADMIN CONTENT
+
+async function loadAdminContent(){
+const {data,error}=await db
+.from("site_content")
+.select("content_key,content_value")
+.eq("content_key","welcome")
+.maybeSingle();
+
+if(error){
+showMessage("adminMessage",error.message);
+return;
+}
+
+if(data && data.content_value){
+let value=data.content_value;
+if(typeof value==="string"){
+try{value=JSON.parse(value)}catch(e){}
+}
+if(value && typeof value==="object"){
+welcomeData={...welcomeData,...value};
+}
+}
+
+document.getElementById("editTitle").value=welcomeData.title;
+document.getElementById("editMessage").value=welcomeData.message;
+document.getElementById("editImage").value=welcomeData.image||"";
+
+showMessage("adminMessage","Content loaded.");
+}
+
+// SAVE CONTENT
+
+async function saveContent(){
+const {data:{user},error:authError}=await db.auth.getUser();
+
+if(authError || !user ||
+user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+showMessage("adminMessage","Please login again.");
+return;
+}
+
+const newContent={
+title:document.getElementById("editTitle").value,
+message:document.getElementById("editMessage").value,
+image:document.getElementById("editImage").value.trim()
+};
+
+const {error}=await db
+.from("site_content")
+.upsert({
+content_key:"welcome",
+content_value:newContent
+},{onConflict:"content_key"});
+
+if(error){
+showMessage("adminMessage",
+"Save failed: "+error.message);
+return;
+}
+
+welcomeData=newContent;
+showMessage("adminMessage","Changes saved successfully ♡");
+}
+
+async function adminLogout(){
+await db.auth.signOut();
+
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("adminLogin").classList.remove("hidden");
+document.getElementById("adminPassword").value="";
+
+showMessage("adminMessage","Logged out.");
+}
+
+// PASSWORD RECOVERY
+
+db.auth.onAuthStateChange((event,session)=>{
+if(event==="PASSWORD_RECOVERY"){
+document.getElementById("adminPage").style.display="block";
+document.getElementById("adminLogin").classList.add("hidden");
+showMessage("adminMessage",
+"Password recovery detected. Set your new password through the recovery flow.");
+}
+});
+
+// ROUTING
+
+async function startSite(){
+const params=new URLSearchParams(window.location.search);
+
+if(params.get("admin")==="1"){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("giftPage").style.display="none";
+document.getElementById("adminPage").style.display="block";
+
+const {data:{session}}=await db.auth.getSession();
+
+if(session && session.user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+document.getElementById("adminLogin").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+await loadAdminContent();
+}
+}
+}
+
+startSite();
 </script>
 
 </body>
