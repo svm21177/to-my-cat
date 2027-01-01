@@ -38,12 +38,17 @@ input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #b58a6
 textarea{min-height:130px;resize:vertical}
 .adminBtn{width:100%;padding:13px;margin:6px 0;border:0;border-radius:9px;background:#680d19;color:#fff0dc;font-size:17px}
 .secondary{background:#a77d60}
+.deleteBtn{width:auto;padding:9px 13px;margin:0;border:0;border-radius:8px;background:#8d2631;color:white;font-size:14px;flex-shrink:0}
 #adminMessage{text-align:center;white-space:pre-wrap;line-height:1.5}
 .hidden{display:none!important}
 .smallnote{font-size:13px;line-height:1.5;color:#896b55;text-align:left}
 .filebox{padding:14px;border:1px dashed #b58a66;border-radius:12px;margin:8px 0 14px;background:#fff8eb}
 .filebox input{padding:8px;background:transparent;border:0;margin:4px 0}
-@media(max-width:420px){.gallery img{height:145px}.song{display:block}.song audio{max-width:100%;margin-top:8px}}
+.adminMediaItem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ead8bd;text-align:left}
+.adminMediaItem:last-child{border-bottom:0}
+.adminMediaName{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.adminPhotoThumb{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#ead8bd;flex-shrink:0}
+@media(max-width:420px){.gallery img{height:145px}.song{display:block}.song audio{max-width:100%;margin-top:8px}.adminMediaItem{gap:7px}.deleteBtn{padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -108,8 +113,18 @@ There's something special waiting for you...</p>
     <div class="filebox">
       <label>Choose songs from your phone</label>
       <input id="songFiles" type="file" accept="audio/*" multiple>
-      <p class="smallnote">Choose audio files you have permission to use. They'll appear with a player on the gift page.</p>
+      <p class="smallnote">Choose audio files you have permission to use. They'll be uploaded and saved to the gift page.</p>
       <button class="adminBtn" onclick="uploadSongs()">Upload Songs</button>
+    </div>
+
+    <div class="filebox">
+      <label>Uploaded Songs</label>
+      <div id="adminSongList"><p class="smallnote">No songs loaded yet.</p></div>
+    </div>
+
+    <div class="filebox">
+      <label>Uploaded Photos</label>
+      <div id="adminPhotoList"><p class="smallnote">No photos loaded yet.</p></div>
     </div>
 
     <button class="adminBtn" onclick="saveContent()">Save Text & Image URL</button>
@@ -183,6 +198,79 @@ function renderGift(){
   });
 }
 
+function renderAdminMedia(){
+  const songList=document.getElementById("adminSongList");
+  const photoList=document.getElementById("adminPhotoList");
+  if(!songList || !photoList) return;
+
+  songList.innerHTML="";
+  const songs=Array.isArray(welcomeData.songs)?welcomeData.songs:[];
+  if(!songs.length) songList.innerHTML='<p class="smallnote">No songs uploaded yet.</p>';
+  songs.forEach((item,index)=>{
+    const row=document.createElement("div");row.className="adminMediaItem";
+    const name=document.createElement("div");name.className="adminMediaName";name.textContent=(index+1)+". "+(item.name||"Song");
+    const del=document.createElement("button");del.className="deleteBtn";del.textContent="Delete";
+    del.onclick=()=>deleteMedia("songs",index);
+    row.append(name,del);songList.appendChild(row);
+  });
+
+  photoList.innerHTML="";
+  const photos=Array.isArray(welcomeData.photos)?welcomeData.photos:[];
+  if(!photos.length) photoList.innerHTML='<p class="smallnote">No photos uploaded yet.</p>';
+  photos.forEach((item,index)=>{
+    const row=document.createElement("div");row.className="adminMediaItem";
+    const thumb=document.createElement("img");thumb.className="adminPhotoThumb";thumb.src=item.url;thumb.alt=item.name||"Photo";
+    const name=document.createElement("div");name.className="adminMediaName";name.textContent=(index+1)+". "+(item.name||"Photo");
+    const del=document.createElement("button");del.className="deleteBtn";del.textContent="Delete";
+    del.onclick=()=>deleteMedia("photos",index);
+    row.append(thumb,name,del);photoList.appendChild(row);
+  });
+}
+
+function getStoragePath(publicUrl){
+  try{
+    const url=new URL(publicUrl);
+    const marker="/storage/v1/object/public/"+BUCKET+"/";
+    const position=url.pathname.indexOf(marker);
+    if(position===-1) return null;
+    return decodeURIComponent(url.pathname.slice(position+marker.length));
+  }catch(error){return null}
+}
+
+async function deleteMedia(kind,index){
+  const list=Array.isArray(welcomeData[kind])?welcomeData[kind]:[];
+  const item=list[index];
+  if(!item) return;
+  const label=kind==="songs"?"song":"photo";
+  if(!confirm("Delete this "+label+"? This cannot be undone.")) return;
+
+  const {data:{user},error:userError}=await db.auth.getUser();
+  if(userError || !user || !user.email || user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+    showMessage("adminMessage","Please login again.");return;
+  }
+
+  showMessage("adminMessage","Deleting...");
+  const path=getStoragePath(item.url);
+  if(path){
+    const {error:storageError}=await db.storage.from(BUCKET).remove([path]);
+    if(storageError){
+      showMessage("adminMessage","Could not delete the file from storage: "+storageError.message);
+      return;
+    }
+  }
+
+  const updated=[...list];
+  updated.splice(index,1);
+  welcomeData[kind]=updated;
+  const saved=await saveAllContent("Deleted successfully ♡");
+  if(saved){
+    renderAdminMedia();
+    renderGift();
+  }else{
+    showMessage("adminMessage","The file was deleted from storage, but the list could not be saved. Check your connection and reload before making more changes.");
+  }
+}
+
 async function openGift(){
   const password=document.getElementById("visitorPassword").value;
   const isPreview=password===PREVIEW_PASSWORD;
@@ -221,6 +309,7 @@ async function loadAdminContent(){
   document.getElementById("editTitle").value=welcomeData.title || "";
   document.getElementById("editMessage").value=welcomeData.message || "";
   document.getElementById("editImage").value=welcomeData.image || "";
+  renderAdminMedia();
   showMessage("adminMessage","Content loaded.");
 }
 
@@ -251,7 +340,7 @@ async function uploadFiles(inputId,kind){
   const files=Array.from(input.files || []);
   if(!files.length){showMessage("adminMessage","Choose at least one "+(kind==="photos"?"photo":"song")+" first.");return}
   const {data:{user}}=await db.auth.getUser();
-  if(!user || user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+  if(!user || !user.email || user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
     showMessage("adminMessage","Please login again.");return;
   }
   showMessage("adminMessage","Uploading "+files.length+" file(s)...");
@@ -266,7 +355,11 @@ async function uploadFiles(inputId,kind){
   if(kind==="photos") welcomeData.photos=[...(welcomeData.photos||[]),...added];
   else welcomeData.songs=[...(welcomeData.songs||[]),...added];
   const saved=await saveAllContent(added.length+" file(s) uploaded and saved ♡");
-  if(saved){input.value="";}
+  if(saved){
+    input.value="";
+    renderAdminMedia();
+    renderGift();
+  }
 }
 async function uploadPhotos(){await uploadFiles("photoFiles","photos")}
 async function uploadSongs(){await uploadFiles("songFiles","songs")}
